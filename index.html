@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ФЕДЕРАЛДЕЗ · Уничтожение тараканов в Москве и области</title>
+<style>@font-face{font-family:m;src:url(700.ttf)}*{box-sizing:border-box}body{margin:0;background:#e5eaf0;font:14px m,Arial;color:#263a50}header{display:flex;align-items:center;height:52px;background:#f2f5f8;justify-content:space-between;padding:0 2.5vw;border-bottom:1px solid #d7dfe8}nav{display:flex;background:#dfe6ed;border-radius:9px;padding:3px}button{background:none;color:#415366;border:0;display:flex;gap:7px;align-items:center;padding:7px 14px;border-radius:7px;font:13px m;cursor:pointer}button[aria-pressed=true]{background:white;color:#082f62;box-shadow:0 1px 4px #15344a26}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}small{font-size:12px;color:#587086}main{height:calc(100dvh - 52px);display:flex;justify-content:center;align-items:flex-start;overflow:auto}iframe{border:0;background:white;flex:none;display:block}main.sim{padding:14px 0}main.sim iframe{border:5px solid #203044;border-radius:26px;box-shadow:0 8px 24px #1b335322}#size{min-width:148px;text-align:right}@media(max-width:680px){header{justify-content:center;height:46px}small,header>span{display:none}main{height:calc(100dvh - 46px)}}
+:root{--bar:56px;overscroll-behavior-x:none}
+body{overscroll-behavior-x:none}
+nav button{-webkit-tap-highlight-color:transparent}
+header{height:var(--bar);position:relative;gap:8px}
+header>span{font-size:13px;min-width:148px}
+main{height:calc(100dvh - var(--bar))}
+nav{gap:2px;align-items:center}
+nav button{height:36px;font-size:13px;letter-spacing:-.01em;justify-content:center}
+nav button:hover{color:#082f62}
+nav button:focus-visible{outline:2px solid #2267b3}
+nav button b{display:inline-block;font:inherit;color:#39618d}
+button[aria-pressed=true] b{color:#082e68}
+@media(max-width:900px){:root{--bar:50px}header{padding:0;justify-content:center}small,header>span{display:none}nav{max-width:100%;padding:2px}nav button{padding-inline:12px}}
+@media(max-width:510px){#desk span{display:none}#desk{padding-inline:10px}nav{width:calc(100% - 16px)}nav button:not(#desk){flex:1;gap:5px;padding:4px;white-space:nowrap}nav button{font-size:clamp(11px,3.35vw,14px)}}
+@media(max-width:357px){nav button:not(#desk) svg{display:none}}
+</style>
+<header><span>Превью страницы</span>
+<nav aria-label="Сравнить варианты меню">
+<button id="desk" title="Версия для компьютера" aria-label="Компьютер"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span>Компьютер</span></button>
+<button id="mob" title="Открыть полноэкранное меню"><svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="2.5"/><path d="M8 6h8M8 10h8M8 14h8M10 19h4"/></svg><b>А</b> · Весь экран</button>
+<button id="side" title="Открыть выдвижное меню"><svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="2.5"/><path d="M10 2v20M12 6h5m-5 4h5m-5 4h5"/></svg><b>Б</b> · Справа</button>
+</nav><small id="size"></small></header>
+<main id="stage"><iframe title="Уничтожение тараканов" src="hero.html?v=4"></iframe></main>
+<script>
+const frame=document.querySelector('iframe'),stage=document.querySelector('#stage')
+const options={desktop:document.querySelector('#desk'),full:document.querySelector('#mob'),side:document.querySelector('#side')}
+let mode=innerWidth<=900?'full':'desktop',lastWidth=innerWidth
+function fit(){
+ const mobile=mode!=='desktop',w=innerWidth,h=stage.clientHeight,sim=mobile&&w>900,zoom=mobile?1:Math.min(1,w/1120)
+ const fw=sim?403:Math.round(w/zoom),fh=sim?Math.max(562,Math.min(862,h-28)):Math.round(h/zoom)
+ stage.classList.toggle('sim',sim)
+ frame.style.zoom=zoom
+ frame.style.width=fw+'px';frame.style.height=fh+'px'
+ for(const [key,el] of Object.entries(options))el.setAttribute('aria-pressed',String(key===mode))
+ document.getElementById('size').textContent=(fw-(sim?10:0))+' × '+(fh-(sim?10:0))+' px'
+}
+function setMode(next){
+ mode=next;fit();stage.scrollTop=0
+ frame.contentWindow.postMessage({type:'menu-demo',mode},'*')
+}
+for(const [key,el] of Object.entries(options))el.onclick=()=>setMode(key)
+window.onresize=()=>{if((lastWidth<=900)!==(innerWidth<=900)){mode=innerWidth<=900?'full':'desktop';frame.contentWindow.postMessage({type:'menu-demo',mode,resize:true},'*')}lastWidth=innerWidth;fit()}
+fit()
+</script></html>

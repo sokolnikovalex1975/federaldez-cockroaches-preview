@@ -1,0 +1,110 @@
+.menu-head,.menu-foot,.guide-backbar,#menu-outside{display:none}
+.crew{pointer-events:none}
+.crew button{pointer-events:auto}
+@media(max-width:900px){
+ html{overscroll-behavior-x:none}
+ .menu-head,.menu-foot,.menu-contents .groups,.menu-contents .extras,.menu-contents .catalog,#pest-guide,#matches{touch-action:pan-y pinch-zoom}
+ .menu-head button:focus-visible,.guide-backbar button:focus-visible{outline-offset:-2px}
+ @media(pointer:coarse){.menu-head button:focus-visible,.guide-backbar button:focus-visible{outline:none}}
+ html{--topbar:clamp(54px,15.3vw,76px);scroll-padding-top:calc(var(--topbar) + 10px)}
+ body{--contacts:calc(54px + env(safe-area-inset-bottom,0px));--sheet:100%;padding-bottom:var(--contacts)}
+ body[data-nav="side"]{--sheet:87%}
+ body>header{height:var(--topbar);position:sticky;top:0;z-index:12}
+ body>header .burger{min-height:44px;min-width:36px}
+ body.opened>header{z-index:2}
+ .opened main{z-index:15;position:relative;isolation:auto;overflow:visible}
+ .opened main>.photo,.opened main>section,.opened main>.actions,.opened main>.offers{pointer-events:none}
+ .dock{height:var(--contacts);padding-bottom:env(safe-area-inset-bottom,0px);z-index:18}
+ #menu-outside:not([hidden]){position:fixed;display:block;inset:0 0 var(--contacts);z-index:20;cursor:pointer;background:transparent}
+ #service-menu:not([hidden]){
+  display:flex;flex-direction:column;position:fixed;inset:0 0 var(--contacts) auto;
+  height:auto;width:var(--sheet);padding:0;z-index:21;overflow:hidden;
+  background:#fff;box-shadow:-6px 0 26px #082e6826;overscroll-behavior:contain;
+  animation:appearMenu .2s ease-out both;font-size:clamp(14px,3.8vw,17px);
+ }
+ body[data-nav="side"] #service-menu:not([hidden]){animation:slideMenu .24s cubic-bezier(.2,.8,.3,1) both}
+ #service-menu .menu-head,.guide-backbar{
+  display:flex;flex:none;align-items:center;justify-content:space-between;
+  background:var(--blue);color:white;min-height:56px;
+  padding:calc(5px + env(safe-area-inset-top,0px)) 4.5vw 5px;gap:8px;
+ }
+ .menu-head .menu-logo{width:min(41vw,186px);display:block}
+ .menu-head button,.guide-backbar button,.menu-foot button{
+  min-height:44px;font-size:clamp(14px,3.75vw,17px);font-weight:700;
+  gap:8px;white-space:nowrap;line-height:1.2;
+ }
+ .menu-head button:hover,.guide-backbar button:hover{color:#fff;text-decoration:none}
+ .exit-top svg{width:20px;height:20px;stroke-width:2.1;color:var(--gold)}
+ .menu-head .back-page{display:none}
+ .back-page i,.back-guide i,.menu-foot i{transform:rotate(180deg);width:21px;height:21px}
+ .back-page i,.back-guide i{color:var(--gold)}
+ .menu-contents{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 4.5vw 16px}
+ .menu-contents .pest-nav{height:76px}
+ #service-menu .menu-foot{display:block;flex:none;padding:9px 4.5vw;background:#fff;border-top:1px solid #d4e1ef}
+ .menu-foot button{width:100%;background:var(--gold);color:var(--blue);border-radius:9px;font-size:16px;font-weight:800;min-height:48px;gap:12px}
+ .menu-foot button:hover{color:var(--blue);text-decoration:none;background:#ffd050}
+ body[data-nav="side"] :is(.menu-logo,.exit-top,.menu-foot){display:none!important}
+ body[data-nav="side"] .menu-head .back-page{display:flex;font-size:16px}
+ body[data-nav="side"] .menu-head{justify-content:flex-start}
+ body[data-nav="side"] .menu-contents{padding-inline:4vw}
+ body[data-nav="side"] #service-menu .pest-strip .pest-link{flex-basis:33.33333%}
+ .menu-contents .groups h3{font-size:clamp(17px,4.5vw,21px)}
+ .menu-contents .groups>div>a{font-size:clamp(13px,3.5vw,16px)}
+ .menu-contents .groups>div{padding-block:17px}
+ .menu-contents .list{gap:8px 12px;line-height:1.35}
+ .menu-contents .list>a,.menu-contents .list>div{display:flex;align-items:center;min-height:32px;gap:.32em}
+ .menu-contents .catalog a,.menu-contents .extras>*{min-height:45px;font-size:clamp(14px,3.85vw,17px)}
+ .menu-contents .pest-link,.menu-contents #all-pests{font-size:clamp(11px,3vw,14px)}
+ .menu-contents #find{padding:11px 12px;min-height:44px;font-size:16px}
+ .menu-contents #matches a{display:block;min-height:44px;padding:10px 0;border-bottom:1px solid #dae4f1}
+ .menu-contents #matches{gap:0}
+ #pest-guide[open]{position:fixed;z-index:30;inset:0 0 var(--contacts) auto;margin:0;max-width:none;max-height:none;height:calc(100dvh - var(--contacts));width:var(--sheet);border-radius:0;padding:0 4vw 18px;box-shadow:none;animation:slideMenu .2s ease-out both}
+ #pest-guide[open]{overflow:auto;overscroll-behavior:contain}
+ #pest-guide::backdrop{background:transparent}
+ body[data-nav="side"] #service-menu .menu-head{background:white;border-bottom:1px solid #cfdeee}
+ body[data-nav="side"] #service-menu .back-page{color:var(--blue)}
+ body[data-nav="side"] #service-menu .back-page i{color:var(--blue)}
+ body[data-nav="side"] #service-menu:not([hidden]){border-radius:18px 0 0 18px;box-shadow:-6px 0 18px #0026522e}
+ .menu-contents .list>:nth-child(n+5){display:none}
+ .menu-head button,.menu-foot button,.guide-backbar button,#all-pests{-webkit-tap-highlight-color:transparent}
+ #pest-guide .close{display:none}
+ .guide-backbar{position:sticky;top:0;margin:0 -4vw 18px;z-index:2;padding-inline:4vw}
+ #pest-guide .guide-end{font-size:14px;font-weight:500}
+ #pest-guide h2{margin:0 0 12px;font-size:clamp(20px,5vw,26px)}
+ #pest-guide .pest-grid a{min-width:0;line-height:1.3}
+ .guide-backbar+.close{display:none}
+ .crew button{font-weight:700}
+ .crew{padding-top:8.5vw;padding-bottom:1.35vw}
+ .menu-contents .groups>div>a{top:18px}
+ .menu-contents .catalog a,.menu-contents .extras>*{padding-block:10px}
+}
+@media(min-width:601px) and (max-width:900px){
+ body[data-nav="side"] #service-menu .pest-strip .pest-link{flex-basis:20%}
+ .menu-contents .groups h3{margin-bottom:10px}
+ .menu-contents .groups>div>a{font-size:16px}
+ .menu-contents .list{font-size:16px}
+ .crew{padding-top:55px}
+}
+@media(max-width:600px) and (max-height:750px){
+ .crew{padding:9vw 0 1vw}
+ .crew button{min-height:40px}
+ .crew small{display:none}
+ .photo{height:clamp(45vw,calc(100dvh - 448px),65vw)}
+}
+@media(max-width:600px) and (max-height:620px){
+ .photo{height:clamp(42vw,calc(100dvh - 432px),54vw)}
+}
+@media(max-width:380px){
+ body[data-nav="side"] .menu-contents .groups>div>a{font-size:12px}
+ body[data-nav="side"] .menu-contents .groups h3{font-size:16px}
+ body[data-nav="side"] .menu-contents .list{font-size:13px;gap:6px 9px}
+ body[data-nav="side"] #pest-guide .pest-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:350px){
+ .menu-head .menu-logo{width:38vw}
+ .menu-head button,.guide-backbar button{font-size:13px;gap:5px}
+ .menu-contents #find{padding-inline:8px;font-size:15px}
+}
+@keyframes appearMenu{from{opacity:.65;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes slideMenu{from{transform:translateX(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#service-menu:not([hidden]),#pest-guide[open]{animation:none!important}}
