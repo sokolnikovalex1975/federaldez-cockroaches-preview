@@ -42,29 +42,40 @@ function filter(){
  const q=norm(find.value),result=new Map()
  document.querySelector('.baseMenu').hidden=!!q
  if(!q){matches.innerHTML='';return}
- function add(url,label){if(!result.has(url))result.set(url,label)}
+ function add(url,label,scene=''){if(!result.has(url))result.set(url,{label,scene})}
  const pest=/таракан|прусак|таракань|таракаш/.test(q)
  const price=/(^|[^а-я])цен|стоим|стоит|прайс|расч[её]т|сколько/.test(q)
  const general=/травл|травк|потрав|травить|вытрав|морить|вывест|уничтож/.test(q)
  const dir=[...menuA,...menuB,...Object.entries(paths).map(([k,p])=>[k,p.slice(1)])]
  const terms=words(q).filter(x=>!/^(уничтож|цен|стои|потрав|травл|травк|обработ|избав|вывест|как|скольк|служб|москв|для|от|на|из|по)/.test(x))
  const hits=dir.map(([k,p])=>[k,p,terms.filter(w=>words(k).some(v=>v.startsWith(w)||w.startsWith(v))).length]).filter(a=>a[2]>0).sort((a,b)=>b[2]-a[2])
- if(price&&(pest||!hits.length||/квартир|дом|бизнес|кафе/.test(q)))add(/квартир|дом/.test(q)?'#home-prices':/бизнес|кафе/.test(q)?'#business-prices':'#prices','Цены на уничтожение тараканов')
+ const food=/пищев|производств|фабрик|завод|цех|хассп|haccp|пекарн/.test(q)
+ const chef=/кафе|рестора|кухн[яиьюе]|общепит|столов|доставк|dark kitchen|дарк/.test(q)
+ const stock=/склад|магазин|супермаркет|хранен/.test(q)
+ const home=/квартир|частн|(^|[^а-я])дом[аеу]?($|[^а-я])|коттедж|стояк|сосед/.test(q)
+ const biz=food||stock||/бизнес|компани|организац|юрлиц|офис|предприяти|кафе|рестора|общепит|столов|доставк|dark kitchen|дарк/.test(q)
+ if(price&&(pest||!hits.length||home||biz))add(biz?'#business-prices':home?'#home-prices':'#prices','Цены на уничтожение тараканов')
  if(/лиценз|документ|сертифик|реквизит|акт\b/.test(q))add('#documents','Лицензия и документы')
  if(/гарант|повтор/.test(q))add('#warranty','Гарантия и повторный выезд')
  if(/барьер/.test(q))add('#barrier','Барьерная защита и стоимость')
  if(/профилакт|сосед/.test(q))add('#prevention','Профилактика и защита от соседей')
  if(/телефон|контакт|почт/.test(q))add('#contacts','Контакты службы')
  if(/подготов|уборк|проветр|вернут/.test(q))add('#process','Подготовка, обработка и уборка')
- if(/кафе|склад|рестора|организац|юрлиц|магазин/.test(q))add('#for-business','Обработка для бизнеса')
- if(/квартир|частн|дома/.test(q))add('#for-home','Обработка квартиры и дома')
+ if(biz||chef&&!home){
+  if(chef)add('#for-business','Рестораны, столовые и кухни доставки','chef')
+  else if(stock)add('#for-business','Магазины и склады','storage')
+  else if(food)add('#for-business','Пищевое производство','plant')
+  else add('#for-business','Обработка для бизнеса')
+ }
+ if(home||chef&&!biz)add('#for-home','Обработка квартиры и дома',/стояк|сосед/.test(q)?'risers':/квартир|кухн/.test(q)?'home-kitchen':'country')
+ if(/дача|участ/.test(q))add('https://ecobarrier.ru/dlya-kottedzhei','Для дома и участка')
  if(pest||general&&!hits.length){
   add('#top','Уничтожение тараканов в Москве и области')
-  add('#prices','Цены на обработку от тараканов')
+  if(!price)add('#prices','Цены на обработку от тараканов')
   add('https://ecobarrier.ru/cockroaches/tuman','Обработка тараканов туманом')
  }
  if(!pest)for(const [label,path] of hits)add('https://ecobarrier.ru/'+path,label)
- matches.innerHTML=[...result].map(([url,label])=>'<a href="'+url+'"'+(url.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+label+'</a>').join('')||'<p>Ничего не найдено. Попробуйте название вредителя.</p>'
+ matches.innerHTML=[...result].map(([url,{label,scene}])=>'<a href="'+url+'"'+(scene?' data-scene="'+scene+'"':'')+(url.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+label+'</a>').join('')||'<p>Ничего не нашли. Введите название услуги, вредителя или помещения.</p>'
 }
 find.oninput=filter
 

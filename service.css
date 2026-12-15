@@ -131,7 +131,6 @@ dialog .submit{margin-top:16px}
  .bottom .wrap>div:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
  .bottom .wrap>div:first-child img{grid-row:span 2;margin:0}
  .bottom .wrap>div:first-child a{margin:0;white-space:nowrap;text-align:right}
- .bottom .wrap>div:last-child{display:none}
  #documents{padding-block:21px}
  .page .scope p{font-size:14px}
  #warranty>div:first-child p{margin:8px 0}
@@ -255,9 +254,10 @@ aside{padding-block:1.3vw}
 aside .list{gap:.77vw}
 .offers small:last-child{color:#fff;font-weight:700;margin-top:.23em}
 .offers small{line-height:1.36}
-.rates{align-items:start}
-.rates>div{min-height:100%}
-.rates:has(.tariffs[open])>div{min-height:0}
+.rates{align-items:stretch}
+.rates>div{min-height:0}
+.rates:has(.tariffs[open]){align-items:start}
+.rate-short,.rate-examples{display:none}
 .rates .tariffs{border-top:1px solid var(--rule)}
 .tariffs summary{font-size:1em;color:#084e9b;padding:.8em 0}
 .tariffs table{border-collapse:collapse;width:100%;font-size:.92em;margin:0 0 1em;font-variant-numeric:tabular-nums}
@@ -304,4 +304,65 @@ aside .list{gap:.77vw}
  .page .wrap.split{gap:12px}
  .page .reading{margin-bottom:10px}
  .page .wrap.features{padding-block:20px}
+}
+
+/* The height of a closed price grid must not depend on the expanded table. */
+@media(max-width:900px){
+ #prices .wrap{padding-block:17px}
+ #prices .rates{gap:10px;align-items:start;margin:12px 0}
+ #prices .rates>div{display:block;padding:12px;container-type:inline-size}
+ #prices .rates dl{height:auto;flex:none;align-content:start;grid-template-columns:minmax(0,1fr) max-content;margin:6px 0 0}
+ #prices .rates dt,#prices .rates dd{font-size:14px;line-height:1.3;padding:6px 0}
+ #prices .rates dd{padding-left:8px;font-weight:800}
+ #prices #business-prices dt{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:5px}
+ #prices .rate-name{letter-spacing:-.012em}
+ #prices #business-prices dt small{flex:none;display:block;white-space:nowrap;font-size:13px;margin:0}
+ #prices .rate-example{display:none}
+ #prices .rate-examples{display:block;margin:0 0 10px;font-size:13px}
+ #prices .tariffs summary{min-height:44px;padding:7px 0}
+ #prices .tariffs th,#prices .tariffs td{padding-block:6px}
+ #prices .rates .rate-note{padding-top:8px;margin:0 0 8px;line-height:1.38}
+ #prices .rates .gold{min-height:44px;padding:10px 8px}
+ #prices .rates>div>a{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 -8px;min-height:42px;font-size:14px}
+ #request select,.enquiry input{padding-block:0}
+}
+@container(max-width:325px){
+ #prices #business-prices :is(dt,dd){font-size:13px}
+ #prices #business-prices dt small{font-size:12px}
+ #prices .rates dd{padding-left:6px}
+}
+@container(max-width:301px){
+ #business-prices .rate-short{display:inline}
+ #business-prices .rate-full{display:none}
+ #prices #home-prices :is(dt,dd){font-size:13px}
+ #prices #business-prices .gold{font-size:14px;gap:5px}
+}
+@container(max-width:275px){
+ #prices #business-prices .gold{padding-inline:5px;font-size:14px;gap:4px}
+}
+.footer-map .foot-toggle,.footer-map .foot-audience :is(i,img){display:none}
+.footer-map .foot-brand>a{overflow-wrap:anywhere}
+.bottom .footer-map a:hover,.bottom .legal a:hover{color:#fff;text-decoration:underline}
+@media(max-width:900px){
+ #contacts .footer-map{display:block;padding:15px 0 0;font-size:15px}
+ #contacts .foot-brand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center;padding-bottom:14px}
+ #contacts .foot-brand img{grid-row:span 2;width:min(100%,160px);margin:0}
+ #contacts .foot-brand a{margin:0;line-height:1.4;padding:2px 0;text-align:right;font-size:clamp(13px,3.65vw,16px)}
+ #contacts .foot-brand a:first-of-type{font-size:clamp(14px,3.86vw,17px)}
+ #contacts .footer-map b{display:none}
+ #contacts :is(.foot-services,.foot-page){display:grid;grid-template-columns:1fr 1fr;gap:0}
+ #contacts .footer-map [role=navigation]>a,#contacts .foot-toggle{
+   display:flex;align-items:center;justify-content:space-between;gap:11px;
+   min-height:44px;padding:8px 0;margin:0;border-top:1px solid #ffffff36;color:white;
+   font-weight:700;font-size:15px;line-height:1.32;text-align:left
+ }
+ #contacts .foot-services>a.foot-audience{grid-column:1/-1;font-size:16px;min-height:52px}
+ #contacts .footer-map .foot-services>a.foot-service-extra{display:none}
+ #contacts .foot-audience img{display:block;width:34px;height:34px;object-fit:contain;padding:2px;background:#f2f6fc;border-radius:6px;margin:0}
+ #contacts .foot-audience i,#contacts .foot-toggle i{display:block;color:var(--gold);margin-left:auto;width:19px;height:19px}
+ #contacts .foot-toggle,#contacts #foot-guide{grid-column:1/-1;width:100%}
+ #contacts .foot-toggle[aria-expanded=true] i{transform:rotate(180deg)}
+ #contacts .foot-toggle+div>a{display:flex;align-items:center;min-height:44px;padding:7px 0;margin:0}
+ #contacts .legal{font-size:12px;align-items:center}
+ #contacts .legal a{max-width:72%;padding-block:4px}
 }
